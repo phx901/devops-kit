@@ -10,7 +10,7 @@ The following workflows can be integrated into your projects for common CI/CD ta
 
 ### Version Calculation — `semver-create.yml`
 
-Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitVersion.yaml` config from this repo.
+Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitHubFlow.yaml` config from this repo.
 
 **Outputs:** `version` (SemVer, e.g. `1.2.3` on `main`, `1.3.0-my-branch.4` on other branches)
 
@@ -213,7 +213,7 @@ jobs:
 
 ### Versioning
 
-[GitVersion.yaml](GitVersion.yaml) uses the [`GitHubFlow/v1`](https://gitversion.net/7.0/docs/reference/configuration) preset. For [deployment modes](https://gitversion.net/7.0/docs/reference/modes/) and [version increments](https://gitversion.net/7.0/docs/reference/version-increments) see the GitVersion reference. Deviations from the preset:
+[GitHubFlow.yaml](GitHubFlow.yaml) uses the [`GitHubFlow/v1`](https://gitversion.net/7.0/docs/reference/configuration) preset. For [deployment modes](https://gitversion.net/7.0/docs/reference/modes/) and [version increments](https://gitversion.net/7.0/docs/reference/version-increments) see the GitVersion reference. Deviations from the preset:
 
 | Setting                                | Preset               | This repo              | Example                                               |
 |----------------------------------------|----------------------|------------------------|-------------------------------------------------------|
