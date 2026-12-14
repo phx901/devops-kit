@@ -37,12 +37,14 @@ jobs:
           configFilePath: .gitversion/GitVersion.yaml
 
       - name: Version Summary
+        env:
+          SEMVER: ${{ steps.gitversion.outputs.semVer }}
         run: |
-          echo "## Semantic Versioning" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Version Format | Value |" >> $GITHUB_STEP_SUMMARY
-          echo "| --- | --- |" >> $GITHUB_STEP_SUMMARY
-          echo "| Version | \`${{ steps.gitversion.outputs.semVer }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "## Semantic Versioning" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Version Format | Value |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Version | \`$SEMVER\` |" >> "$GITHUB_STEP_SUMMARY"
 
     outputs:
       version: ${{ steps.gitversion.outputs.semVer }}
