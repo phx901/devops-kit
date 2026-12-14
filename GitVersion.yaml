@@ -2,7 +2,7 @@ calculation:
   mode: ContinuousDelivery
   tag-prefix: v
 
-  commit-message-incrementing: Enabled
+  commit-message-incrementing: MergeMessageOnly
   major-version-bump-message: '(?i)\+semver:\s?breaking'
   minor-version-bump-message: '(?i)merge.*feature/'
   patch-version-bump-message: '(?i)merge.*(patch|hotfix|bugfix|dependabot)/'
