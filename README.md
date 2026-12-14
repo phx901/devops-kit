@@ -211,6 +211,8 @@ jobs:
 
 [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow): short-lived branches, merged into `main` via pull request.
 
+### Versioning
+
 Versioning is managed via `GitVersion.yaml`:
 
 | Branch pattern                                       | Mode                 | Increment     | Label   | Example version |
@@ -221,6 +223,10 @@ Versioning is managed via `GitVersion.yaml`:
 | Pull request                                         | ContinuousDelivery   | Source branch | `PullRequest<n>` | `9.0.2-PullRequest12.1` |
 
 Tags are prefixed with `v` (e.g. `v1.2.3`).
+
+### Commit Message Incrementing
+
+Commit message incrementing is `MergeMessageOnly`: only merge commit messages (e.g. `Merge ... feature/...`) and `+semver: breaking|none|skip` in merge messages influence the version bump. Regular commit messages are ignored.
 
 ## Maintenance
 

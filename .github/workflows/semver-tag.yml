@@ -23,15 +23,21 @@ jobs:
           fetch-tags: true
 
       - name: Create and Push Tag
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          git tag "v${{ inputs.version }}"
-          git push origin "v${{ inputs.version }}"
+          tag="v$VERSION"
+          git tag "$tag"
+          git push origin "refs/tags/$tag"
 
       - name: Tag Summary
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
-          echo "## Git Version" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Tag Details | Value |" >> $GITHUB_STEP_SUMMARY
-          echo "| --- | --- |" >> $GITHUB_STEP_SUMMARY
-          echo "| Tag | \`v${{ inputs.version }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| Commit | \`${{ github.sha }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "## Git Version" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Tag Details | Value |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Tag | \`v$VERSION\` |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Commit | \`$COMMIT_SHA\` |" >> "$GITHUB_STEP_SUMMARY"
