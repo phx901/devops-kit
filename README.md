@@ -223,7 +223,7 @@ jobs:
 
 ### Version Increment Strategy
 
-Every merge into `main` increments the patch version. Branch names do not influence the increment. Minor and major bumps are set deliberately with a `+semver: minor` or `+semver: major` marker in the commit message, best set in the PR title (e.g. `Rename input runner +semver: major`).
+Every merge into `main` increments the patch version. Branch names do not influence the increment. Minor and major bumps are set deliberately with a `+semver: minor` or `+semver: major` marker in the commit message, best set explicitly in the PR title.
 
 ## Maintenance
 
