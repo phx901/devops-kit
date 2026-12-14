@@ -1,0 +1,12 @@
+workflow: GitHubFlow/v1
+
+calculation:
+  tag-prefix: v
+
+  branches:
+    main:
+      mode: ContinuousDeployment
+    feature:
+      mode: ContinuousDelivery
+    unknown:
+      mode: ContinuousDelivery

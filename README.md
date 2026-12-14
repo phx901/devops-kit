@@ -10,9 +10,9 @@ The following workflows can be integrated into your projects for common CI/CD ta
 
 ### Version Calculation — `semver-create.yml`
 
-Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitVersion.yaml` config from this repo.
+Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitHubFlow.yaml` config from this repo.
 
-**Outputs:** `version` (SemVer, e.g. `1.2.3` on `main`, `1.3.0-alpha.4` on other branches)
+**Outputs:** `version` (SemVer, e.g. `1.2.3` on `main`, `1.3.0-my-branch.4` on other branches)
 
 ```yaml
 jobs:
@@ -213,20 +213,17 @@ jobs:
 
 ### Versioning
 
-Versioning is managed via `GitVersion.yaml`:
+[GitHubFlow.yaml](GitHubFlow.yaml) uses the [`GitHubFlow/v1`](https://gitversion.net/7.0/docs/reference/configuration) preset. For [deployment modes](https://gitversion.net/7.0/docs/reference/modes/) and [version increments](https://gitversion.net/7.0/docs/reference/version-increments) see the GitVersion reference. Deviations from the preset:
 
-| Branch pattern                                       | Mode                 | Increment     | Label   | Example version |
-|------------------------------------------------------|----------------------|---------------|---------|-----------------|
-| `main`                                               | ContinuousDeployment | Merged branch | —       | `9.0.1`         |
-| `feature/*`                                          | ContinuousDelivery   | Minor         | `alpha` | `9.1.0-alpha.4` |
-| `patch/*` / `hotfix/*` / `bugfix/*` / `dependabot/*` | ContinuousDelivery   | Patch         | `alpha` | `9.0.2-alpha.2` |
-| Pull request                                         | ContinuousDelivery   | Source branch | `PullRequest<n>` | `9.0.2-PullRequest12.1` |
+| Setting                                | Preset               | This repo              | Example                                               |
+|----------------------------------------|----------------------|------------------------|-------------------------------------------------------|
+| `tag-prefix`                           | `[vV]?`              | `v`                    | `v1.0.2`                                              |
+| Mode on `main`                         | `ContinuousDelivery` | `ContinuousDeployment` | `1.0.2` (preset: `1.0.2-1`)                           |
+| Mode on `feature/*` and other branches | `ManualDeployment`   | `ContinuousDelivery`   | `1.0.2-my-branch.1`, `.2`, `.3` (preset: always `.1`) |
 
-Tags are prefixed with `v` (e.g. `v1.2.3`).
+### Version Increment Strategy
 
-### Commit Message Incrementing
-
-Commit message incrementing is `MergeMessageOnly`: only merge commit messages (e.g. `Merge ... feature/...`) and `+semver: breaking|none|skip` in merge messages influence the version bump. Regular commit messages are ignored.
+Every merge into `main` increments the patch version. Branch names do not influence the increment. Minor and major bumps are set deliberately with a `+semver: minor` or `+semver: major` marker in the commit message, best set in the PR title (e.g. `Rename input runner +semver: major`).
 
 ## Maintenance
 
