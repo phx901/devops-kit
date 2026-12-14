@@ -3,26 +3,10 @@ workflow: GitHubFlow/v1
 calculation:
   tag-prefix: v
 
-  commit-message-incrementing: Enabled
-  major-version-bump-message: '(?i)\+semver:\s?(breaking|major)'
-  minor-version-bump-message: '(?i)\+semver:\s?(minor|feature)'
-  no-bump-message: '(?i)\+semver:\s?(none|skip)'
-
   branches:
     main:
-      regex: ^main$
       mode: ContinuousDeployment
-      increment: Patch
-
-    topic:
-      regex: ^(feature|patch|hotfix|bugfix|dependabot)/.+
-      increment: Inherit
-      label: alpha
-      source-branches:
-        - main
-
-    pull-request:
-      increment: Inherit
-      source-branches:
-        - main
-        - topic
+    feature:
+      mode: ContinuousDelivery
+    unknown:
+      mode: ContinuousDelivery
