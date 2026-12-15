@@ -10,7 +10,7 @@ The following workflows can be integrated into your projects for common CI/CD ta
 
 ### Version Calculation — `semver-create.yml`
 
-Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitHubFlow.yaml` config from this repo.
+Calculates the semantic version using [GitVersion](https://gitversion.net/) and a sparse checkout of the `GitHubFlow.yaml` config from the same commit as the reusable workflow.
 
 **Outputs:** `version` (SemVer, e.g. `1.2.3` on `main`, `1.3.0-my-branch.4` on other branches)
 
@@ -223,7 +223,7 @@ jobs:
 
 ### Version Increment Strategy
 
-Every merge into `main` increments the patch version. Branch names do not influence the increment. Minor and major bumps are set deliberately with a `+semver: minor` or `+semver: major` marker in the commit message, best set in the PR title (e.g. `Rename input runner +semver: major`).
+Every merge into `main` increments the patch version. Branch names do not influence the increment. Minor and major bumps are set deliberately with a `+semver: minor` or `+semver: major` marker in the commit message, best set explicitly in the PR title.
 
 ## Maintenance
 
