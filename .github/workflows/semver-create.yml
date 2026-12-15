@@ -25,6 +25,8 @@ jobs:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
           path: .gitversion
+          sparse-checkout: GitHubFlow.yaml
+          sparse-checkout-cone-mode: false
 
       - name: Install GitVersion
         uses: gittools/actions/gitversion/setup@v5.0.0
