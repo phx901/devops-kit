@@ -22,7 +22,8 @@ jobs:
       - name: Checkout devops-kit with GitVersion config
         uses: actions/checkout@v7.0.1
         with:
-          repository: phx901/devops-kit
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .gitversion
 
       - name: Install GitVersion

@@ -10,7 +10,7 @@ The following workflows can be integrated into your projects for common CI/CD ta
 
 ### Version Calculation — `semver-create.yml`
 
-Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitHubFlow.yaml` config from this repo.
+Calculates the semantic version using [GitVersion](https://gitversion.net/) and the `GitHubFlow.yaml` config from the same commit as the reusable workflow.
 
 **Outputs:** `version` (SemVer, e.g. `1.2.3` on `main`, `1.3.0-my-branch.4` on other branches)
 
