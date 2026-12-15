@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Checkout devops-kit with GitVersion config
+      - name: Checkout GitVersion Configuration
         uses: actions/checkout@v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
